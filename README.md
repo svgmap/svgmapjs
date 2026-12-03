@@ -15,37 +15,25 @@ This repository contains a modularized SVGMap.js, which replaces SVGMapLv0.1.
 
 Development has started in May 2022 as SVGMapLv0.1_r18module.js, and this version became mainstream in August 2024.
 
-## Core Concepts: Layers and LaWA
+## Core Concepts: Hyper Layering, Layers, and LaWA
 
-### Layers are more than datasets
+### Hyper Layering
 
-In SVGMap, a layer is not simply a geographic dataset or a collection of map features. It is an independent unit for providing and composing geospatial information.
+Hyper Layering is an approach to composing information distributed across independent Web resources. Instead of collecting information into a central system, users can select and combine resources directly in their browsers through hyperlinks.
 
-A layer can reference an external SVG document containing map content, and may also have its own application logic and user interface. Layers can be independently provided, updated, and composed with other layers in the browser.
+In SVGMap, geographic coordinates provide a common spatial reference that allows independently provided information to be overlaid on the same map.
 
-This means that a layer is not necessarily a dataset managed by a central mapping application. It can be an independent Web resource with its own content and functionality.
+### Layers
+
+A layer is an independent unit of information that can be referenced and composed with other layers. It is not necessarily a dataset: a layer can provide map content, application functionality, or both.
+
+Layers are loosely coupled through Web references, allowing information to remain on the systems of its original providers while being integrated dynamically in the browser.
 
 ### LaWA (Layer as Web Apps)
 
-LaWA is a concept that extends the role of layers beyond static map content. A layer can be associated with a Web application that provides layer-specific functionality, including user interfaces, data processing, and interactive operations.
+LaWA extends this concept by allowing a layer to function as an independent Web application. Rather than simply displaying predefined map content, a layer can provide its own user interface, processing logic, and interactive functionality.
 
-These applications are implemented using standard Web technologies (HTML, CSS, and JavaScript) and can interact with the SVGMap viewer through its JavaScript API.
-
-A layer may therefore be:
-- A static map resource, such as an SVG document.
-- A map resource accompanied by a dedicated Web application.
-- A Web application that dynamically provides or manages geospatial content.
-
-Not every layer needs a Web application. LaWA makes it possible to combine independently developed Web applications and geospatial resources within a common map environment.
-
-### S-LaWA (Sandboxed LaWA)
-
-S-LaWA extends the LaWA architecture by allowing layer-specific Web applications to run in sandboxed iframe environments, including cross-origin scenarios.
-
-It uses message-based communication (`postMessage`) to provide controlled interaction with the SVGMap viewer, improving isolation between independently hosted applications.
-
-Together, LaWA and S-LaWA allow SVGMap to compose geospatial information and application functionality from independent Web resources, with the browser acting as the integration environment.
-
+This enables independently developed Web applications and information resources to participate in a common map without requiring a centralized application to manage them all.
 ## Quick Start
 
 You can use SVGMap by including JSTS and importing the ESM module. Here is a minimal example to get you started:
