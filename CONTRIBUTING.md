@@ -6,7 +6,7 @@ Thank you for your interest in contributing to the SVGMap project! We welcome al
 
 ### Branching Strategy
 - Contributions (Pull Requests) are only accepted for `dev*` branches (e.g., `dev2`).
-- Pull requests directly to the `main` branch will generally not be accepted.
+- Pull requests directly to the `main` branch are not accepted and will be automatically closed.
 
 ### Local Development Setup
 To set up the project locally:
@@ -60,8 +60,9 @@ For major changes, please open an issue first to discuss what you would like to 
 1. Fork the repository.
 2. Create a new branch for your feature or fix (e.g., `feature/your-feature-name`).
 3. Make your changes and ensure all tests pass.
-4. Create a Pull Request against the corresponding `dev*` branch.
-5. Provide a clear description of your changes and reference any related Issues.
+4. Create a Pull Request against the corresponding `dev*` branch (e.g., `dev2`; PRs targeting `main` are automatically closed).
+5. Ensure your branch is up to date with the latest `dev2` branch and passes the required status check (`PR Check`).
+6. Provide a clear description of your changes and reference any related Issues.
 
 ## License
 
